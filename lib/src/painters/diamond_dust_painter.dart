@@ -1,5 +1,6 @@
 import 'dart:math' as math;
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+import '../internal/card_palette.dart';
 
 /// Renders micro-glitter / diamond dust particles across the card surface
 /// that twinkle with 4-point starbursts depending on the 3D tilt coordinates.
@@ -81,7 +82,7 @@ class DiamondDustPainter extends CustomPainter {
           ..close();
 
         final flarePaint = Paint()
-          ..color = Colors.white.withValues(alpha: flash * 0.8)
+          ..color = CardColors.white.withValues(alpha: flash * 0.8)
           ..style = PaintingStyle.fill;
 
         canvas.drawPath(flarePath, flarePaint);

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 /// Renders a high-tech printed circuit board (PCB) with authentic 45-degree chamfered traces, vias, and IC pads.
 class PcbCircuitPainter extends CustomPainter {

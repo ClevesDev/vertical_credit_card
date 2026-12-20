@@ -1,5 +1,6 @@
 import 'dart:math' as math;
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+import '../internal/card_palette.dart';
 
 /// Renders organic natural wood grain textures for eco-friendly and bamboo cards.
 class WoodGrainPainter extends CustomPainter {
@@ -125,7 +126,7 @@ class WoodGrainPainter extends CustomPainter {
 
     // 4. Subtle porous fiber sheen overlay
     final fiberPaint = Paint()
-      ..color = Colors.white.withValues(alpha: 0.04)
+      ..color = CardColors.white.withValues(alpha: 0.04)
       ..strokeWidth = 0.5;
 
     for (double x = 4; x < w; x += 12) {

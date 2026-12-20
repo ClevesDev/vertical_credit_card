@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+import '../internal/card_palette.dart';
 
 /// Renders a realistic 45-degree twill-weave carbon fiber texture (Family D: Art & Textures).
 class CarbonFiberPainter extends CustomPainter {
@@ -64,8 +65,8 @@ class CarbonFiberPainter extends CustomPainter {
         center: Alignment.center,
         radius: 0.85,
         colors: [
-          Colors.transparent,
-          Colors.black.withValues(alpha: 0.55),
+          CardColors.transparent,
+          CardColors.black.withValues(alpha: 0.55),
         ],
         stops: const [0.55, 1.0],
       ).createShader(rect);

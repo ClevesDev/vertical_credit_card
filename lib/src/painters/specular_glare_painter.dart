@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+import '../internal/card_palette.dart';
 
 /// Renders a dynamic, realistic specular light reflection that glides across
 /// the card surface according to the 3D tilt perspective.
@@ -34,9 +35,9 @@ class SpecularGlarePainter extends CustomPainter {
       ),
       radius: 0.95,
       colors: [
-        Colors.white.withValues(alpha: 0.40 * intensity),
-        Colors.white.withValues(alpha: 0.15 * intensity),
-        Colors.white.withValues(alpha: 0.0),
+        CardColors.white.withValues(alpha: 0.40 * intensity),
+        CardColors.white.withValues(alpha: 0.15 * intensity),
+        CardColors.white.withValues(alpha: 0.0),
       ],
       stops: const [0.0, 0.45, 1.0],
     ).createShader(rect);
@@ -59,9 +60,9 @@ class SpecularGlarePainter extends CustomPainter {
           1.0 + (tiltY * 2),
         ),
         colors: [
-          Colors.white.withValues(alpha: 0.0),
-          Colors.white.withValues(alpha: 0.18 * intensity),
-          Colors.white.withValues(alpha: 0.0),
+          CardColors.white.withValues(alpha: 0.0),
+          CardColors.white.withValues(alpha: 0.18 * intensity),
+          CardColors.white.withValues(alpha: 0.0),
         ],
         stops: const [0.35, 0.50, 0.65],
       ).createShader(rect)

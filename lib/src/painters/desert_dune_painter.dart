@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+import '../internal/card_palette.dart';
 
 /// Renders flowing minimalist desert sand dunes at sunset with warm copper,
 /// terracotta, and caramel tones, featuring sharp metallic gold ridge crests.
@@ -50,7 +51,7 @@ class DesertDunePainter extends CustomPainter {
         colors: [
           const Color(0xFFFFE082).withValues(alpha: 0.40),
           const Color(0xFFFF8F00).withValues(alpha: 0.15),
-          Colors.transparent,
+          CardColors.transparent,
         ],
         stops: const [0.0, 0.5, 1.0],
       ).createShader(Rect.fromCircle(

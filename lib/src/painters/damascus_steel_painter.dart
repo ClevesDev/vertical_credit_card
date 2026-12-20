@@ -1,5 +1,6 @@
 import 'dart:math' as math;
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+import '../internal/card_palette.dart';
 
 /// Renders a forged Damascus steel wavy folded metal pattern (Family D: Art & Textures).
 class DamascusSteelPainter extends CustomPainter {
@@ -136,9 +137,9 @@ class DamascusSteelPainter extends CustomPainter {
         begin: Alignment.topRight,
         end: Alignment.bottomLeft,
         colors: [
-          Colors.transparent,
-          Colors.white.withValues(alpha: 0.08),
-          Colors.transparent,
+          CardColors.transparent,
+          CardColors.white.withValues(alpha: 0.08),
+          CardColors.transparent,
         ],
         stops: const [0.35, 0.5, 0.65],
       ).createShader(rect);

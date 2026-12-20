@@ -1,5 +1,5 @@
 import 'dart:math' as math;
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 /// Renders a 1920s Great Gatsby Art Déco architectural luxury pattern
 /// with symmetrical concentric fan arches, sunburst chevrons, and stepped gold borders.

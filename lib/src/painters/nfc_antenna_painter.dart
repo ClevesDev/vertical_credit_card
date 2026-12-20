@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 /// Renders concentric copper NFC antenna coils and solder traces for skeleton/transparent cards.
 class NfcAntennaPainter extends CustomPainter {

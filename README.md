@@ -563,7 +563,7 @@ VerticalCard(
 | `onExpiryChanged` | `ValueChanged<String>?` | `null` | Invoked with formatted `MM/YY` expiration string. |
 | `onCvvChanged` | `ValueChanged<String>?` | `null` | Invoked with 3 or 4 digit CVV string. |
 | `onCvvFocusChanged` | `ValueChanged<bool>?` | `null` | Invoked when CVV field receives or loses focus (ideal for auto-flipping the card). |
-| `decoration` | `InputDecoration?` | `null` | Custom input decoration template for form text fields. |
+| `fieldDecoration` | `CardInputFieldDecoration?` | `null` | Custom visual decoration template for form text fields (Material-free). |
 
 ---
 

@@ -1,5 +1,6 @@
 import 'dart:math' as math;
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+import '../internal/card_palette.dart';
 
 /// Renders an ultra-luxury private aviation and orbital navigation world map
 /// with curved planetary limb atmosphere, high-definition vector continents,
@@ -80,7 +81,7 @@ class WorldMapPainter extends CustomPainter {
     canvas.drawRect(rect, bgPaint);
 
     // Subtle twinkling stars in the upper orbital space
-    final starPaint = Paint()..color = Colors.white;
+    final starPaint = Paint()..color = CardColors.white;
     const starCoords = [
       Offset(0.12, 0.08),
       Offset(0.25, 0.05),
@@ -99,7 +100,7 @@ class WorldMapPainter extends CustomPainter {
       final pos = Offset(starCoords[i].dx * w, starCoords[i].dy * h);
       final r = (i % 3 == 0) ? 1.4 : 0.8;
       final alpha = (i % 2 == 0) ? 0.60 : 0.35;
-      starPaint.color = Colors.white.withValues(alpha: alpha);
+      starPaint.color = CardColors.white.withValues(alpha: alpha);
       canvas.drawCircle(pos, r, starPaint);
       if (i % 4 == 0) {
         // Micro starburst cross
@@ -137,7 +138,7 @@ class WorldMapPainter extends CustomPainter {
 
       // Crisp planetary limb rim
       final rimPaint = Paint()
-        ..color = Color.lerp(flightRouteColor, Colors.white, 0.6)!
+        ..color = Color.lerp(flightRouteColor, CardColors.white, 0.6)!
             .withValues(alpha: 0.70)
         ..style = PaintingStyle.stroke
         ..strokeWidth = 1.0;

@@ -1,5 +1,6 @@
 import 'dart:ui';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+import '../internal/card_palette.dart';
 import '../models/card_theme.dart';
 import '../painters/fluid_mesh_painter.dart';
 import '../painters/metallic_painter.dart';
@@ -131,7 +132,7 @@ class _PainterCardBackground extends CardBackground {
   final Color backgroundColor;
 
   const _PainterCardBackground(this.painter,
-      {this.backgroundColor = Colors.transparent});
+      {this.backgroundColor = CardColors.transparent});
 
   @override
   Widget build(BuildContext context,

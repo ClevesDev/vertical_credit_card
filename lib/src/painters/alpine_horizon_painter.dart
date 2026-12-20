@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 /// Renders a minimalist layered alpine mountain horizon with twilight sky,
 /// faceted 3D ridges, and metallic snow-capped highlights.

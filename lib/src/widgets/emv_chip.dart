@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+import '../internal/card_palette.dart';
 import '../models/card_theme.dart';
 
 /// A realistic, resolution-independent EMV Smart Card Chip drawn with vector paths.
@@ -37,7 +38,7 @@ class EmvChip extends StatelessWidget {
           Color(0xFF121314),
           Color(0xFF282A2D),
         ];
-        trackColor = Colors.white.withValues(alpha: 0.2);
+        trackColor = CardColors.white.withValues(alpha: 0.2);
         break;
 
       case ChipColor.gold:
@@ -63,7 +64,7 @@ class EmvChip extends StatelessWidget {
         ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.2),
+            color: CardColors.black.withValues(alpha: 0.2),
             blurRadius: 2,
             offset: const Offset(0, 1),
           ),

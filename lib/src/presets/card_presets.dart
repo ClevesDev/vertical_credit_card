@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+import '../internal/card_palette.dart';
 import '../backgrounds/card_background.dart';
 import '../models/card_theme.dart';
 import '../painters/alpine_horizon_painter.dart';
@@ -30,7 +31,7 @@ class CardPresets {
   /// Clean electric purple inspired by Nubank.
   static VerticalCardTheme get nubank => VerticalCardTheme.flat(
         backgroundColor: const Color(0xFF820AD1),
-        textColor: Colors.white,
+        textColor: CardColors.white,
         secondaryTextColor: const Color(0xCCFFFFFF),
         chipColor: ChipColor.silver,
       );
@@ -68,7 +69,7 @@ class CardPresets {
   /// Stealth matte obsidian black inspired by Amex Centurion.
   static VerticalCardTheme get amexCenturion => VerticalCardTheme.metallic(
         metalType: MetalType.obsidian,
-        textColor: Colors.white,
+        textColor: CardColors.white,
         chipColor: ChipColor.black,
       ).copyWith(
         textFinish: CardTextFinish.silverFoil,
@@ -129,7 +130,7 @@ class CardPresets {
   static VerticalCardTheme get chromaticFluid => const VerticalCardTheme(
         type: VerticalCardThemeType.artistic,
         background: CardBackground.painter(ChromaticRibbonsPainter()),
-        textColor: Colors.white,
+        textColor: CardColors.white,
         secondaryTextColor: Color(0xCCFFFFFF),
         chipColor: ChipColor.silver,
         textFinish: CardTextFinish.silverFoil,
@@ -166,7 +167,7 @@ class CardPresets {
   static VerticalCardTheme get painterlyGlobe => const VerticalCardTheme(
         type: VerticalCardThemeType.artistic,
         background: CardBackground.painter(PainterlyGlobePainter()),
-        textColor: Colors.white,
+        textColor: CardColors.white,
         secondaryTextColor: Color(0xCCFFFFFF),
         chipColor: ChipColor.gold,
       );
@@ -184,7 +185,7 @@ class CardPresets {
   static VerticalCardTheme get carbonStealth => const VerticalCardTheme(
         type: VerticalCardThemeType.artistic,
         background: CardBackground.painter(CarbonFiberPainter()),
-        textColor: Colors.white,
+        textColor: CardColors.white,
         secondaryTextColor: Color(0xAAFFFFFF),
         chipColor: ChipColor.silver,
       );
@@ -203,7 +204,7 @@ class CardPresets {
             ],
           ),
         ),
-        textColor: Colors.white,
+        textColor: CardColors.white,
         secondaryTextColor: Color(0xCCFFFFFF),
         chipColor: ChipColor.silver,
         isHolographic: true,
@@ -225,7 +226,7 @@ class CardPresets {
             Color(0xFF3B0054),
           ],
         ),
-        textColor: Colors.white,
+        textColor: CardColors.white,
         secondaryTextColor: const Color(0xFFFF007A),
         chipColor: ChipColor.silver,
       ).copyWith(
@@ -256,7 +257,7 @@ class CardPresets {
             Color(0xFF007EBE),
           ],
         ),
-        textColor: Colors.white,
+        textColor: CardColors.white,
         secondaryTextColor: const Color(0xCCFFFFFF),
         chipColor: ChipColor.silver,
       ).copyWith(
@@ -312,7 +313,7 @@ class CardPresets {
             Color(0xFFFF5400),
           ],
         ),
-        textColor: Colors.white,
+        textColor: CardColors.white,
         secondaryTextColor: const Color(0xE6FFFFFF),
         chipColor: ChipColor.silver,
       ).copyWith(
@@ -344,7 +345,7 @@ class CardPresets {
             Color(0xFFB80D1D),
           ],
         ),
-        textColor: Colors.white,
+        textColor: CardColors.white,
         secondaryTextColor: const Color(0xDDFFFFFF),
         chipColor: ChipColor.silver,
       ).copyWith(
@@ -357,7 +358,7 @@ class CardPresets {
         blur: 16.0,
         chipColor: ChipColor.silver,
       ).copyWith(
-        textColor: Colors.white,
+        textColor: CardColors.white,
         secondaryTextColor: const Color(0xAA00D4B2),
         textFinish: CardTextFinish.silverFoil,
         enablePaymentPulse: true,
@@ -374,7 +375,7 @@ class CardPresets {
             Color(0xFF631872),
           ],
         ),
-        textColor: Colors.white,
+        textColor: CardColors.white,
         secondaryTextColor: const Color(0xFF00D1C4),
         chipColor: ChipColor.silver,
       ).copyWith(
@@ -393,7 +394,7 @@ class CardPresets {
             Color(0xFF002930),
           ],
         ),
-        textColor: Colors.white,
+        textColor: CardColors.white,
         secondaryTextColor: const Color(0xFF88FFD8),
         chipColor: ChipColor.silver,
       ).copyWith(
@@ -411,7 +412,7 @@ class CardPresets {
             Color(0xFFFF3024),
           ],
         ),
-        textColor: Colors.white,
+        textColor: CardColors.white,
         secondaryTextColor: const Color(0xFFFFF0ED),
         chipColor: ChipColor.black,
       ).copyWith(
@@ -434,7 +435,7 @@ class CardPresets {
   /// Minimalist stealth matte black with signature emerald green accents inspired by Cash App (USA).
   static VerticalCardTheme get cashApp => VerticalCardTheme.metallic(
         metalType: MetalType.obsidian,
-        textColor: Colors.white,
+        textColor: CardColors.white,
         chipColor: ChipColor.black,
       ).copyWith(
         secondaryTextColor: const Color(0xFF00D632),
@@ -450,7 +451,7 @@ class CardPresets {
   static VerticalCardTheme get skeletonNfc => const VerticalCardTheme(
         type: VerticalCardThemeType.artistic,
         background: CardBackground.painter(NfcAntennaPainter()),
-        textColor: Colors.white,
+        textColor: CardColors.white,
         secondaryTextColor: Color(0xFFFFB070),
         chipColor: ChipColor.silver,
         textFinish: CardTextFinish.silverFoil,
@@ -519,7 +520,7 @@ class CardPresets {
   /// Stealth esports matte black chassis with animated 360-degree dynamic RGB Chroma edge glow.
   static VerticalCardTheme get razerChroma => VerticalCardTheme.metallic(
         metalType: MetalType.obsidian,
-        textColor: Colors.white,
+        textColor: CardColors.white,
         chipColor: ChipColor.black,
       ).copyWith(
         secondaryTextColor: const Color(0xFF00FF00),
@@ -558,7 +559,7 @@ class CardPresets {
             ],
           ),
         ),
-        textColor: Colors.white,
+        textColor: CardColors.white,
         secondaryTextColor: Color(0xFFE0FFFA),
         chipColor: ChipColor.silver,
         textFinish: CardTextFinish.silverFoil,
@@ -574,7 +575,7 @@ class CardPresets {
   static VerticalCardTheme get alpineHorizon => const VerticalCardTheme(
         type: VerticalCardThemeType.artistic,
         background: CardBackground.painter(AlpineHorizonPainter()),
-        textColor: Colors.white,
+        textColor: CardColors.white,
         secondaryTextColor: Color(0xFFF9A825),
         chipColor: ChipColor.gold,
         textFinish: CardTextFinish.goldFoil,
@@ -585,7 +586,7 @@ class CardPresets {
   static VerticalCardTheme get worldNavigator => const VerticalCardTheme(
         type: VerticalCardThemeType.artistic,
         background: CardBackground.painter(WorldMapPainter()),
-        textColor: Colors.white,
+        textColor: CardColors.white,
         secondaryTextColor: Color(0xFF00E5FF),
         chipColor: ChipColor.gold,
         textFinish: CardTextFinish.goldFoil,
@@ -598,7 +599,7 @@ class CardPresets {
   static VerticalCardTheme get greatWave => const VerticalCardTheme(
         type: VerticalCardThemeType.artistic,
         background: CardBackground.painter(GreatWavePainter()),
-        textColor: Colors.white,
+        textColor: CardColors.white,
         secondaryTextColor: Color(0xFFF1F5F9),
         chipColor: ChipColor.gold,
         textFinish: CardTextFinish.goldFoil,
@@ -620,7 +621,7 @@ class CardPresets {
   static VerticalCardTheme get cosmosConstellation => const VerticalCardTheme(
         type: VerticalCardThemeType.artistic,
         background: CardBackground.painter(ConstellationPainter()),
-        textColor: Colors.white,
+        textColor: CardColors.white,
         secondaryTextColor: Color(0xFF93C5FD),
         chipColor: ChipColor.silver,
         textFinish: CardTextFinish.silverFoil,
@@ -643,7 +644,7 @@ class CardPresets {
   static VerticalCardTheme get solarEclipse => const VerticalCardTheme(
         type: VerticalCardThemeType.artistic,
         background: CardBackground.painter(SolarEclipsePainter()),
-        textColor: Colors.white,
+        textColor: CardColors.white,
         secondaryTextColor: Color(0xFFFFD54F),
         chipColor: ChipColor.gold,
         textFinish: CardTextFinish.goldFoil,

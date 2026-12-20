@@ -1,5 +1,5 @@
 import 'dart:math' as math;
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 /// Renders a dynamic, organic chromatic fluid mesh gradient background
 /// reminiscent of Revolut Metal, Apple Card, and modern fintech branding.

@@ -1,6 +1,19 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:vertical_credit_card/vertical_credit_card.dart';
+
+Widget _testApp(Widget child) {
+  return WidgetsApp(
+    color: const Color(0xFF000000),
+    pageRouteBuilder: <T>(RouteSettings settings, WidgetBuilder builder) {
+      return PageRouteBuilder<T>(
+        settings: settings,
+        pageBuilder: (context, _, __) => builder(context),
+      );
+    },
+    home: child,
+  );
+}
 
 void main() {
   group('CardBrand Detection Tests', () {
@@ -77,20 +90,18 @@ void main() {
         'Renders VerticalCard with foil text, edge glow, and diamond dust',
         (WidgetTester tester) async {
       await tester.pumpWidget(
-        MaterialApp(
-          home: Scaffold(
-            body: Center(
-              child: VerticalCard(
-                cardNumber: '4111 2222 3333 4444',
-                cardHolder: 'ELENA ROJAS',
-                expiryDate: '12/28',
-                cvv: '888',
-                textFinish: CardTextFinish.goldFoil,
-                enableEdgeGlow: true,
-                enableDiamondDust: true,
-                enablePaymentPulse: true,
-                cardTheme: CardPresets.goldPrestige,
-              ),
+        _testApp(
+          Center(
+            child: VerticalCard(
+              cardNumber: '4111 2222 3333 4444',
+              cardHolder: 'ELENA ROJAS',
+              expiryDate: '12/28',
+              cvv: '888',
+              textFinish: CardTextFinish.goldFoil,
+              enableEdgeGlow: true,
+              enableDiamondDust: true,
+              enablePaymentPulse: true,
+              cardTheme: CardPresets.goldPrestige,
             ),
           ),
         ),
@@ -113,25 +124,23 @@ void main() {
       await tester.pumpWidget(
         StatefulBuilder(
           builder: (context, setState) {
-            return MaterialApp(
-              home: Scaffold(
-                body: Column(
-                  children: [
-                    ElevatedButton(
-                      key: const Key('unfreeze_btn'),
-                      onPressed: () => setState(() => isFrozen = false),
-                      child: const Text('Unfreeze'),
-                    ),
-                    VerticalCard(
-                      cardNumber: '4111 2222 3333 4444',
-                      cardHolder: 'ELENA ROJAS',
-                      expiryDate: '12/28',
-                      cvv: '888',
-                      isFrozen: isFrozen,
-                      cardTheme: CardPresets.neonCyan,
-                    ),
-                  ],
-                ),
+            return _testApp(
+              Column(
+                children: [
+                  GestureDetector(
+                    key: const Key('unfreeze_btn'),
+                    onTap: () => setState(() => isFrozen = false),
+                    child: const Text('Unfreeze'),
+                  ),
+                  VerticalCard(
+                    cardNumber: '4111 2222 3333 4444',
+                    cardHolder: 'ELENA ROJAS',
+                    expiryDate: '12/28',
+                    cvv: '888',
+                    isFrozen: isFrozen,
+                    cardTheme: CardPresets.neonCyan,
+                  ),
+                ],
               ),
             );
           },
@@ -154,16 +163,14 @@ void main() {
     testWidgets('Renders VerticalCard with front content by default',
         (WidgetTester tester) async {
       await tester.pumpWidget(
-        MaterialApp(
-          home: Scaffold(
-            body: Center(
-              child: VerticalCard.preset(
-                cardNumber: '4111 2222 3333 4444',
-                cardHolder: 'ALEXANDER HAMILTON',
-                expiryDate: '12/28',
-                cvv: '888',
-                preset: CardPresets.holoInfinite,
-              ),
+        _testApp(
+          Center(
+            child: VerticalCard.preset(
+              cardNumber: '4111 2222 3333 4444',
+              cardHolder: 'ALEXANDER HAMILTON',
+              expiryDate: '12/28',
+              cvv: '888',
+              preset: CardPresets.holoInfinite,
             ),
           ),
         ),
@@ -177,17 +184,15 @@ void main() {
     testWidgets('Renders VerticalCard flipped when isFlipped is true',
         (WidgetTester tester) async {
       await tester.pumpWidget(
-        MaterialApp(
-          home: Scaffold(
-            body: Center(
-              child: VerticalCard.preset(
-                cardNumber: '4111 2222 3333 4444',
-                cardHolder: 'ALEXANDER HAMILTON',
-                expiryDate: '12/28',
-                cvv: '888',
-                isFlipped: true,
-                preset: CardPresets.carbonStealth,
-              ),
+        _testApp(
+          Center(
+            child: VerticalCard.preset(
+              cardNumber: '4111 2222 3333 4444',
+              cardHolder: 'ALEXANDER HAMILTON',
+              expiryDate: '12/28',
+              cvv: '888',
+              isFlipped: true,
+              preset: CardPresets.carbonStealth,
             ),
           ),
         ),
@@ -203,12 +208,10 @@ void main() {
       String? enteredName;
 
       await tester.pumpWidget(
-        MaterialApp(
-          home: Scaffold(
-            body: VerticalCardInputForm(
-              onCardNumberChanged: (val) => enteredNumber = val,
-              onCardHolderChanged: (val) => enteredName = val,
-            ),
+        _testApp(
+          VerticalCardInputForm(
+            onCardNumberChanged: (val) => enteredNumber = val,
+            onCardHolderChanged: (val) => enteredName = val,
           ),
         ),
       );
@@ -219,10 +222,10 @@ void main() {
       expect(find.text('CVV / CVC'), findsOneWidget);
 
       await tester.enterText(
-          find.byType(TextFormField).first, '4111222233334444');
+          find.byType(EditableText).first, '4111222233334444');
       expect(enteredNumber, '4111 2222 3333 4444');
 
-      await tester.enterText(find.byType(TextFormField).at(1), 'JOHN DOE');
+      await tester.enterText(find.byType(EditableText).at(1), 'JOHN DOE');
       expect(enteredName, 'JOHN DOE');
     });
   });
@@ -248,27 +251,25 @@ void main() {
     testWidgets('Renders Nequi and Nubank Ultravioleta cards in widget tree',
         (WidgetTester tester) async {
       await tester.pumpWidget(
-        MaterialApp(
-          home: Scaffold(
-            body: SingleChildScrollView(
-              child: Column(
-                children: [
-                  VerticalCard.preset(
-                    preset: CardPresets.nequi,
-                    cardNumber: '4000 1234 5678 9010',
-                    cardHolder: 'DIMAS CLEVES',
-                    expiryDate: '12/30',
-                    cvv: '888',
-                  ),
-                  VerticalCard.preset(
-                    preset: CardPresets.nubankUltravioleta,
-                    cardNumber: '5100 1234 5678 9010',
-                    cardHolder: 'DIMAS CLEVES',
-                    expiryDate: '12/30',
-                    cvv: '888',
-                  ),
-                ],
-              ),
+        _testApp(
+          SingleChildScrollView(
+            child: Column(
+              children: [
+                VerticalCard.preset(
+                  preset: CardPresets.nequi,
+                  cardNumber: '4000 1234 5678 9010',
+                  cardHolder: 'DIMAS CLEVES',
+                  expiryDate: '12/30',
+                  cvv: '888',
+                ),
+                VerticalCard.preset(
+                  preset: CardPresets.nubankUltravioleta,
+                  cardNumber: '5100 1234 5678 9010',
+                  cardHolder: 'DIMAS CLEVES',
+                  expiryDate: '12/30',
+                  cvv: '888',
+                ),
+              ],
             ),
           ),
         ),
@@ -312,11 +313,9 @@ void main() {
     testWidgets('RollingDigitText displays text and updates smoothly',
         (WidgetTester tester) async {
       await tester.pumpWidget(
-        const MaterialApp(
-          home: Scaffold(
-            body: Center(
-              child: RollingDigitText(text: '842'),
-            ),
+        _testApp(
+          const Center(
+            child: RollingDigitText(text: '842'),
           ),
         ),
       );
@@ -328,11 +327,9 @@ void main() {
 
       // Update text to trigger roll
       await tester.pumpWidget(
-        const MaterialApp(
-          home: Scaffold(
-            body: Center(
-              child: RollingDigitText(text: '953'),
-            ),
+        _testApp(
+          const Center(
+            child: RollingDigitText(text: '953'),
           ),
         ),
       );
@@ -348,27 +345,25 @@ void main() {
     testWidgets('Renders Damascus Steel and Razer Chroma cards properly',
         (WidgetTester tester) async {
       await tester.pumpWidget(
-        MaterialApp(
-          home: Scaffold(
-            body: SingleChildScrollView(
-              child: Column(
-                children: [
-                  VerticalCard.preset(
-                    preset: CardPresets.damascusSteel,
-                    cardNumber: '4111 2222 3333 4444',
-                    cardHolder: 'SATOSHI NAKAMOTO',
-                    expiryDate: '10/32',
-                    cvv: '999',
-                  ),
-                  VerticalCard.preset(
-                    preset: CardPresets.razerChroma,
-                    cardNumber: '5555 4444 3333 2222',
-                    cardHolder: 'PRO GAMER',
-                    expiryDate: '01/29',
-                    cvv: '777',
-                  ),
-                ],
-              ),
+        _testApp(
+          SingleChildScrollView(
+            child: Column(
+              children: [
+                VerticalCard.preset(
+                  preset: CardPresets.damascusSteel,
+                  cardNumber: '4111 2222 3333 4444',
+                  cardHolder: 'SATOSHI NAKAMOTO',
+                  expiryDate: '10/32',
+                  cvv: '999',
+                ),
+                VerticalCard.preset(
+                  preset: CardPresets.razerChroma,
+                  cardNumber: '5555 4444 3333 2222',
+                  cardHolder: 'PRO GAMER',
+                  expiryDate: '01/29',
+                  cvv: '777',
+                ),
+              ],
             ),
           ),
         ),
@@ -395,34 +390,32 @@ void main() {
         'Renders Alpine Horizon, Solar Eclipse, and Desert Dune cards in widget tree',
         (WidgetTester tester) async {
       await tester.pumpWidget(
-        MaterialApp(
-          home: Scaffold(
-            body: SingleChildScrollView(
-              child: Column(
-                children: [
-                  VerticalCard.preset(
-                    preset: CardPresets.alpineHorizon,
-                    cardNumber: '4222 3333 4444 5555',
-                    cardHolder: 'ALEX RIDGE',
-                    expiryDate: '09/31',
-                    cvv: '321',
-                  ),
-                  VerticalCard.preset(
-                    preset: CardPresets.solarEclipse,
-                    cardNumber: '5333 4444 5555 6666',
-                    cardHolder: 'SOLAR ECLIPSE',
-                    expiryDate: '07/30',
-                    cvv: '654',
-                  ),
-                  VerticalCard.preset(
-                    preset: CardPresets.desertDune,
-                    cardNumber: '5444 5555 6666 7777',
-                    cardHolder: 'DESERT GOLD',
-                    expiryDate: '11/32',
-                    cvv: '987',
-                  ),
-                ],
-              ),
+        _testApp(
+          SingleChildScrollView(
+            child: Column(
+              children: [
+                VerticalCard.preset(
+                  preset: CardPresets.alpineHorizon,
+                  cardNumber: '4222 3333 4444 5555',
+                  cardHolder: 'ALEX RIDGE',
+                  expiryDate: '09/31',
+                  cvv: '321',
+                ),
+                VerticalCard.preset(
+                  preset: CardPresets.solarEclipse,
+                  cardNumber: '5333 4444 5555 6666',
+                  cardHolder: 'SOLAR ECLIPSE',
+                  expiryDate: '07/30',
+                  cvv: '654',
+                ),
+                VerticalCard.preset(
+                  preset: CardPresets.desertDune,
+                  cardNumber: '5444 5555 6666 7777',
+                  cardHolder: 'DESERT GOLD',
+                  expiryDate: '11/32',
+                  cvv: '987',
+                ),
+              ],
             ),
           ),
         ),
@@ -458,27 +451,25 @@ void main() {
     testWidgets('Renders Flutter Impeller and Neo Digital in widget tree',
         (tester) async {
       await tester.pumpWidget(
-        MaterialApp(
-          home: Scaffold(
-            body: SingleChildScrollView(
-              child: Column(
-                children: [
-                  VerticalCard.preset(
-                    preset: CardPresets.flutterImpeller,
-                    cardNumber: '4111 2222 3333 4444',
-                    cardHolder: 'FLUTTER DEV',
-                    expiryDate: '10/29',
-                    cvv: '123',
-                  ),
-                  VerticalCard.preset(
-                    preset: CardPresets.neoDigital,
-                    cardNumber: '5105 1051 0510 5100',
-                    cardHolder: 'NEO DIGITAL',
-                    expiryDate: '08/26',
-                    cvv: '456',
-                  ),
-                ],
-              ),
+        _testApp(
+          SingleChildScrollView(
+            child: Column(
+              children: [
+                VerticalCard.preset(
+                  preset: CardPresets.flutterImpeller,
+                  cardNumber: '4111 2222 3333 4444',
+                  cardHolder: 'FLUTTER DEV',
+                  expiryDate: '10/29',
+                  cvv: '123',
+                ),
+                VerticalCard.preset(
+                  preset: CardPresets.neoDigital,
+                  cardNumber: '5105 1051 0510 5100',
+                  cardHolder: 'NEO DIGITAL',
+                  expiryDate: '08/26',
+                  cvv: '456',
+                ),
+              ],
             ),
           ),
         ),

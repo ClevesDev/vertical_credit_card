@@ -1,5 +1,6 @@
 import 'dart:math' as math;
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+import '../internal/card_palette.dart';
 
 /// Renders a breathtaking minimalist solar eclipse with pitch-black obsidian void,
 /// incandescent liquid gold corona glow, and a radiant diamond ring lens flare.
@@ -54,7 +55,7 @@ class SolarEclipsePainter extends CustomPainter {
     canvas.drawRect(rect, bgPaint);
 
     // 2. Subtle Twinkling Distant Stars
-    final starPaint = Paint()..color = Colors.white;
+    final starPaint = Paint()..color = CardColors.white;
     const starPoints = [
       Offset(0.10, 0.08),
       Offset(0.22, 0.05),
@@ -73,7 +74,7 @@ class SolarEclipsePainter extends CustomPainter {
       final pos = Offset(starPoints[i].dx * w, starPoints[i].dy * h);
       final r = (i % 3 == 0) ? 1.3 : 0.75;
       final alpha = (i % 2 == 0) ? 0.60 : 0.30;
-      starPaint.color = Colors.white.withValues(alpha: alpha);
+      starPaint.color = CardColors.white.withValues(alpha: alpha);
       canvas.drawCircle(pos, r, starPaint);
     }
 
@@ -89,7 +90,7 @@ class SolarEclipsePainter extends CustomPainter {
         colors: [
           coronaColor.withValues(alpha: 0.30),
           coronaColor.withValues(alpha: 0.12),
-          Colors.transparent,
+          CardColors.transparent,
         ],
         stops: const [0.65, 0.85, 1.0],
       ).createShader(Rect.fromCircle(center: center, radius: moonRadius * 2.0));
@@ -99,9 +100,10 @@ class SolarEclipsePainter extends CustomPainter {
     final midCoronaPaint = Paint()
       ..shader = RadialGradient(
         colors: [
-          Color.lerp(coronaColor, Colors.white, 0.3)!.withValues(alpha: 0.55),
+          Color.lerp(coronaColor, CardColors.white, 0.3)!
+              .withValues(alpha: 0.55),
           coronaColor.withValues(alpha: 0.35),
-          Colors.transparent,
+          CardColors.transparent,
         ],
         stops: const [0.75, 0.90, 1.0],
       ).createShader(
@@ -111,8 +113,8 @@ class SolarEclipsePainter extends CustomPainter {
     // 5. Solar Prominence Wisps (Flame-like coronal tongues)
     if (showProminences) {
       final prominencePaint = Paint()
-        ..color =
-            Color.lerp(coronaColor, Colors.white, 0.4)!.withValues(alpha: 0.40)
+        ..color = Color.lerp(coronaColor, CardColors.white, 0.4)!
+            .withValues(alpha: 0.40)
         ..style = PaintingStyle.stroke
         ..strokeWidth = 1.4;
 
@@ -138,10 +140,11 @@ class SolarEclipsePainter extends CustomPainter {
     final rimPaint = Paint()
       ..shader = RadialGradient(
         colors: [
-          Colors.transparent,
-          Color.lerp(coronaColor, Colors.white, 0.6)!.withValues(alpha: 0.85),
-          Colors.white,
-          Colors.transparent,
+          CardColors.transparent,
+          Color.lerp(coronaColor, CardColors.white, 0.6)!
+              .withValues(alpha: 0.85),
+          CardColors.white,
+          CardColors.transparent,
         ],
         stops: const [0.85, 0.96, 0.99, 1.0],
       ).createShader(Rect.fromCircle(center: center, radius: moonRadius + 2.0));
@@ -182,9 +185,10 @@ class SolarEclipsePainter extends CustomPainter {
         ..shader = RadialGradient(
           colors: [
             flareColor,
-            Color.lerp(coronaColor, Colors.white, 0.5)!.withValues(alpha: 0.8),
+            Color.lerp(coronaColor, CardColors.white, 0.5)!
+                .withValues(alpha: 0.8),
             coronaColor.withValues(alpha: 0.3),
-            Colors.transparent,
+            CardColors.transparent,
           ],
           stops: const [0.0, 0.25, 0.6, 1.0],
         ).createShader(Rect.fromCircle(center: flarePos, radius: 26.0));
@@ -192,13 +196,13 @@ class SolarEclipsePainter extends CustomPainter {
 
       // B. 4-Point Starburst Diffraction Flare Spikes
       final spikePaint = Paint()
-        ..color = Colors.white.withValues(alpha: 0.90)
+        ..color = CardColors.white.withValues(alpha: 0.90)
         ..strokeWidth = 1.4
         ..strokeCap = StrokeCap.round;
 
       final subSpikePaint = Paint()
-        ..color =
-            Color.lerp(coronaColor, Colors.white, 0.7)!.withValues(alpha: 0.60)
+        ..color = Color.lerp(coronaColor, CardColors.white, 0.7)!
+            .withValues(alpha: 0.60)
         ..strokeWidth = 0.8
         ..strokeCap = StrokeCap.round;
 
@@ -234,7 +238,7 @@ class SolarEclipsePainter extends CustomPainter {
       for (int s = 0; s < sparkOffsets.length; s++) {
         final sparkR = (s % 2 == 0) ? 1.2 : 0.8;
         sparkPaint.color =
-            Colors.white.withValues(alpha: (s % 2 == 0) ? 0.85 : 0.50);
+            CardColors.white.withValues(alpha: (s % 2 == 0) ? 0.85 : 0.50);
         canvas.drawCircle(sparkOffsets[s], sparkR, sparkPaint);
       }
     }

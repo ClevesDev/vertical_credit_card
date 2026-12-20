@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 /// Renders a dynamic Japanese Ukiyo-e inspired surging ocean wave pattern
 /// (Great Wave of Kanagawa aesthetic) with layered sea swells and crest foam.
