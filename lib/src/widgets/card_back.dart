@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+import '../internal/card_palette.dart';
 import '../models/card_theme.dart';
 import '../painters/security_hologram_painter.dart';
 
@@ -78,7 +79,7 @@ class CardBack extends StatelessWidget {
                         style: TextStyle(
                           fontFamily: 'cursive',
                           fontSize: 14.0,
-                          color: Colors.black.withValues(alpha: 0.55),
+                          color: CardColors.black.withValues(alpha: 0.55),
                           fontStyle: FontStyle.italic,
                         ),
                       ),
@@ -102,7 +103,7 @@ class CardBack extends StatelessWidget {
                           isPrivacyMode ? '•••' : (cvv.isEmpty ? '•••' : cvv),
                           key: ValueKey<bool>(isPrivacyMode),
                           style: const TextStyle(
-                            color: Colors.black87,
+                            color: CardColors.black87,
                             fontWeight: FontWeight.w900,
                             fontSize: 13.5,
                             letterSpacing: 1.5,
@@ -148,7 +149,7 @@ class CardBack extends StatelessWidget {
                   borderRadius: BorderRadius.circular(4),
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.25),
+                      color: CardColors.black.withValues(alpha: 0.25),
                       blurRadius: 4,
                       offset: const Offset(0, 1),
                     ),

@@ -1,5 +1,6 @@
 import 'dart:math' as math;
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+import '../internal/card_palette.dart';
 import 'package:flutter/services.dart';
 import '../models/card_brand.dart';
 import '../models/card_theme.dart';
@@ -229,7 +230,7 @@ class VerticalCard extends StatefulWidget {
     CardBrand? brand,
     Color backgroundColor = const Color(0xFF1E1E2C),
     Gradient? gradient,
-    Color textColor = Colors.white,
+    Color textColor = CardColors.white,
     ChipColor chipColor = ChipColor.gold,
     bool isFrozen = false,
     bool isExpired = false,
@@ -333,7 +334,7 @@ class VerticalCard extends StatefulWidget {
     CardBrand? brand,
     Color neonColor = const Color(0xFF00F0FF),
     double blur = 14.0,
-    Color textColor = Colors.white,
+    Color textColor = CardColors.white,
     ChipColor chipColor = ChipColor.silver,
     bool isFrozen = false,
     bool isExpired = false,
@@ -385,7 +386,7 @@ class VerticalCard extends StatefulWidget {
     required CustomPainter painter,
     String? bankName,
     CardBrand? brand,
-    Color textColor = Colors.white,
+    Color textColor = CardColors.white,
     ChipColor chipColor = ChipColor.gold,
     bool isFrozen = false,
     bool isExpired = false,
@@ -849,13 +850,13 @@ class _VerticalCardState extends State<VerticalCard>
                                     color: const Color(0x990A192F),
                                     borderRadius: BorderRadius.circular(20),
                                     border: Border.all(
-                                      color: Colors.cyanAccent
+                                      color: CardColors.cyanAccent
                                           .withValues(alpha: 0.8),
                                       width: 1.5,
                                     ),
                                     boxShadow: [
                                       BoxShadow(
-                                        color: Colors.cyanAccent
+                                        color: CardColors.cyanAccent
                                             .withValues(alpha: 0.35),
                                         blurRadius: 15,
                                       ),
@@ -865,15 +866,15 @@ class _VerticalCardState extends State<VerticalCard>
                                     mainAxisSize: MainAxisSize.min,
                                     children: [
                                       Icon(
-                                        Icons.lock_outline_rounded,
-                                        color: Colors.cyanAccent,
+                                        CardIcons.lockOutlineRounded,
+                                        color: CardColors.cyanAccent,
                                         size: 16,
                                       ),
                                       SizedBox(width: 6),
                                       Text(
                                         'FROZEN',
                                         style: TextStyle(
-                                          color: Colors.cyanAccent,
+                                          color: CardColors.cyanAccent,
                                           fontWeight: FontWeight.w900,
                                           fontSize: 11,
                                           letterSpacing: 1.5,

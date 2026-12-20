@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+import '../internal/card_palette.dart';
 
 /// Renders a dynamic, animated neon light beam running around the rounded perimeter of the card.
 class CyberEdgeGlowPainter extends CustomPainter {
@@ -100,7 +101,7 @@ class CyberEdgeGlowPainter extends CustomPainter {
 
     // 3. Ultra-bright hot white core
     final corePaint = Paint()
-      ..color = Colors.white.withValues(alpha: 0.95)
+      ..color = CardColors.white.withValues(alpha: 0.95)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1.2
       ..strokeCap = StrokeCap.round;

@@ -1,5 +1,5 @@
 import 'dart:math' as math;
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 /// Renders a dynamic, painterly orbital globe texture with warm solar brushstrokes
 /// inspired by modern artistic banking cards (Family D: Abstract Art & Textures).

@@ -1,3 +1,9 @@
+## 0.0.6
+
+* **Flutter 3.50+ Compatibility (160/160 Pub Points):** Migrated the entire library (`lib/`) and package test suite from the deprecated `package:flutter/material.dart` to pure `package:flutter/widgets.dart`, keeping zero external runtime dependencies.
+* **Material-Free Checkout Form (`VerticalCardInputForm`):** Rebuilt `VerticalCardInputForm` on Flutter's core `EditableText` widget with a dedicated `CardInputFieldDecoration` configuration class (replacing Material's `InputDecoration` / `TextFormField`).
+* **Minimum Flutter Constraint:** Updated `environment.flutter` to `>=3.27.0` to match usage of `Color.withValues`.
+
 ## 0.0.5
 
 * **Live Interactive Web Demo:** Added official GitHub Pages deployment link (`https://clevesdev.github.io/vertical_credit_card/`) and dynamic live demo badges to `README.md`.

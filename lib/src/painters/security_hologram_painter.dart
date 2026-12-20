@@ -1,5 +1,6 @@
 import 'dart:math' as math;
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+import '../internal/card_palette.dart';
 
 /// Custom painter rendering a realistic metallic security hologram sticker
 /// with iridescent diffraction colors and an embossed security globe emblem.
@@ -62,7 +63,7 @@ class SecurityHologramPainter extends CustomPainter {
 
     // 3. Security micro-etching grid lines
     final linePaint = Paint()
-      ..color = Colors.white.withValues(alpha: 0.22)
+      ..color = CardColors.white.withValues(alpha: 0.22)
       ..strokeWidth = 0.5
       ..style = PaintingStyle.stroke;
 
@@ -110,7 +111,7 @@ class SecurityHologramPainter extends CustomPainter {
 
     // 5. Specular highlight glint across edge
     final borderPaint = Paint()
-      ..color = Colors.white.withValues(alpha: 0.4)
+      ..color = CardColors.white.withValues(alpha: 0.4)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1.0;
     canvas.drawRRect(rrect, borderPaint);

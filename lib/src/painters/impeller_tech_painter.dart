@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+import '../internal/card_palette.dart';
 
 /// Renders the flagship Flutter Impeller GPU Edition card artwork.
 ///
@@ -49,7 +50,7 @@ class ImpellerTechPainter extends CustomPainter {
 
     // Subtle brushed metallic horizontal micro-lines
     final brushPaint = Paint()
-      ..color = Colors.white.withValues(alpha: 0.015)
+      ..color = CardColors.white.withValues(alpha: 0.015)
       ..strokeWidth = 1.0;
     for (double y = 4; y < h; y += 4.5) {
       canvas.drawLine(Offset(0, y), Offset(w, y), brushPaint);
@@ -65,7 +66,7 @@ class ImpellerTechPainter extends CustomPainter {
         colors: [
           cyanAccent.withValues(alpha: 0.22),
           blueAccent.withValues(alpha: 0.12),
-          Colors.transparent,
+          CardColors.transparent,
         ],
         stops: const [0.0, 0.5, 1.0],
       ).createShader(rect);
@@ -97,7 +98,7 @@ class ImpellerTechPainter extends CustomPainter {
 
     // Crisp high-speed core trace
     final coreTracePaint = Paint()
-      ..color = Colors.white.withValues(alpha: 0.85)
+      ..color = CardColors.white.withValues(alpha: 0.85)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1.0
       ..strokeCap = StrokeCap.round;
@@ -312,7 +313,7 @@ class ImpellerTechPainter extends CustomPainter {
 
     // Crisp white laser rim
     final laserRim = Paint()
-      ..color = Colors.white.withValues(alpha: 0.75)
+      ..color = CardColors.white.withValues(alpha: 0.75)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1.0;
     canvas.drawPath(wing1, laserRim);

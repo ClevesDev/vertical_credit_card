@@ -1,5 +1,6 @@
 import 'dart:math' as math;
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+import '../internal/card_palette.dart';
 
 /// Custom painter rendering a dynamic iridescent holographic foil sheen
 /// that shifts its spectrum diffraction angles based on 3D tilt coordinates.
@@ -71,13 +72,13 @@ class HolographicFoilPainter extends CustomPainter {
       begin: Alignment(-1.0 + tiltX, -1.0 + tiltY),
       end: Alignment(1.0 + tiltX, 1.0 + tiltY),
       colors: [
-        Colors.transparent,
-        Colors.white.withValues(alpha: intensity * 0.15),
-        Colors.cyanAccent.withValues(alpha: intensity * 0.45),
-        Colors.pinkAccent.withValues(alpha: intensity * 0.45),
-        Colors.amberAccent.withValues(alpha: intensity * 0.45),
-        Colors.white.withValues(alpha: intensity * 0.15),
-        Colors.transparent,
+        CardColors.transparent,
+        CardColors.white.withValues(alpha: intensity * 0.15),
+        CardColors.cyanAccent.withValues(alpha: intensity * 0.45),
+        CardColors.pinkAccent.withValues(alpha: intensity * 0.45),
+        CardColors.amberAccent.withValues(alpha: intensity * 0.45),
+        CardColors.white.withValues(alpha: intensity * 0.15),
+        CardColors.transparent,
       ],
       stops: const [0.0, 0.35, 0.45, 0.50, 0.55, 0.65, 1.0],
     );

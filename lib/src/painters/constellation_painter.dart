@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+import '../internal/card_palette.dart';
 
 /// Renders a celestial cosmos star map with geometric constellations,
 /// twinkling stellar flares, and astrolabe orbital rings.
@@ -59,7 +60,7 @@ class ConstellationPainter extends CustomPainter {
         radius: 0.7,
         colors: [
           const Color(0xFF1E1B4B).withValues(alpha: 0.40),
-          Colors.transparent,
+          CardColors.transparent,
         ],
       ).createShader(rect);
     canvas.drawRect(rect, nebula2);

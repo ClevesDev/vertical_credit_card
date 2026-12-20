@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+import '../internal/card_palette.dart';
 import '../backgrounds/card_background.dart';
 
 /// The visual style classification of the vertical card.
@@ -125,7 +126,7 @@ class VerticalCardTheme {
   const VerticalCardTheme({
     this.type = VerticalCardThemeType.flat,
     required this.background,
-    this.textColor = Colors.white,
+    this.textColor = CardColors.white,
     this.secondaryTextColor = const Color(0xAAFFFFFF),
     this.chipColor = ChipColor.gold,
     this.borderRadius = const BorderRadius.all(Radius.circular(16)),
@@ -190,7 +191,7 @@ class VerticalCardTheme {
   factory VerticalCardTheme.flat({
     Color backgroundColor = const Color(0xFF1E1E2C),
     Gradient? gradient,
-    Color textColor = Colors.white,
+    Color textColor = CardColors.white,
     Color secondaryTextColor = const Color(0xAAFFFFFF),
     ChipColor chipColor = ChipColor.gold,
     BorderRadius borderRadius = const BorderRadius.all(Radius.circular(16)),
@@ -208,7 +209,7 @@ class VerticalCardTheme {
       shadows: shadows ??
           [
             BoxShadow(
-              color: Colors.black.withValues(alpha: 0.35),
+              color: CardColors.black.withValues(alpha: 0.35),
               blurRadius: 18,
               offset: const Offset(0, 10),
             ),
@@ -241,12 +242,12 @@ class VerticalCardTheme {
         finalChip = chipColor ?? ChipColor.silver;
         break;
       case MetalType.brushedTitanium:
-        txtColor = textColor ?? Colors.white;
+        txtColor = textColor ?? CardColors.white;
         secColor = const Color(0xAAFFFFFF);
         finalChip = chipColor ?? ChipColor.silver;
         break;
       case MetalType.obsidian:
-        txtColor = textColor ?? Colors.white;
+        txtColor = textColor ?? CardColors.white;
         secColor = const Color(0xAAFFFFFF);
         finalChip = chipColor ?? ChipColor.black;
         break;
@@ -263,7 +264,7 @@ class VerticalCardTheme {
       shadows: shadows ??
           [
             BoxShadow(
-              color: Colors.black.withValues(alpha: 0.45),
+              color: CardColors.black.withValues(alpha: 0.45),
               blurRadius: 22,
               offset: const Offset(0, 12),
             ),
@@ -275,7 +276,7 @@ class VerticalCardTheme {
   factory VerticalCardTheme.glass({
     Color neonColor = const Color(0xFF00F0FF),
     double blur = 14.0,
-    Color textColor = Colors.white,
+    Color textColor = CardColors.white,
     Color secondaryTextColor = const Color(0xCCFFFFFF),
     ChipColor chipColor = ChipColor.silver,
     BorderRadius borderRadius = const BorderRadius.all(Radius.circular(16)),
@@ -285,7 +286,7 @@ class VerticalCardTheme {
       background: CardBackground.glass(
         neonColor: neonColor,
         blur: blur,
-        backgroundColor: Colors.white.withValues(alpha: 0.08),
+        backgroundColor: CardColors.white.withValues(alpha: 0.08),
       ),
       neonColor: neonColor,
       blur: blur,
@@ -301,7 +302,7 @@ class VerticalCardTheme {
           offset: const Offset(0, 4),
         ),
         BoxShadow(
-          color: Colors.black.withValues(alpha: 0.4),
+          color: CardColors.black.withValues(alpha: 0.4),
           blurRadius: 25,
           offset: const Offset(0, 15),
         ),
@@ -312,7 +313,7 @@ class VerticalCardTheme {
   /// Factory for artistic custom painter cards (Family D).
   factory VerticalCardTheme.artistic({
     required CustomPainter painter,
-    Color textColor = Colors.white,
+    Color textColor = CardColors.white,
     Color secondaryTextColor = const Color(0xAAFFFFFF),
     ChipColor chipColor = ChipColor.gold,
     BorderRadius borderRadius = const BorderRadius.all(Radius.circular(16)),
@@ -328,7 +329,7 @@ class VerticalCardTheme {
       shadows: shadows ??
           [
             BoxShadow(
-              color: Colors.black.withValues(alpha: 0.35),
+              color: CardColors.black.withValues(alpha: 0.35),
               blurRadius: 18,
               offset: const Offset(0, 10),
             ),

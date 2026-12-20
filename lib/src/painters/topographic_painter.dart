@@ -1,5 +1,5 @@
 import 'dart:math' as math;
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 /// Renders a luxury topographic contour map line texture (Family D: Art & Textures).
 class TopographicPainter extends CustomPainter {

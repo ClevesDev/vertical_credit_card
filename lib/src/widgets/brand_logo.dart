@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+import '../internal/card_palette.dart';
 import '../models/card_brand.dart';
 
 /// Renders a native, crisp vector representation of the credit card brand logo.
@@ -39,7 +40,7 @@ class BrandLogo extends StatelessWidget {
             fontWeight: FontWeight.w900,
             fontStyle: FontStyle.italic,
             letterSpacing: 1.5,
-            color: Colors.white,
+            color: CardColors.white,
             shadows: const [
               Shadow(
                 color: Color(0x66000000),
@@ -101,7 +102,7 @@ class BrandLogo extends StatelessWidget {
         child: Text(
           'AMEX',
           style: TextStyle(
-            color: Colors.white,
+            color: CardColors.white,
             fontWeight: FontWeight.w900,
             fontSize: 11,
             letterSpacing: 1.0,
@@ -118,7 +119,7 @@ class BrandLogo extends StatelessWidget {
         Text(
           'DISC',
           style: TextStyle(
-            color: Colors.white,
+            color: CardColors.white,
             fontWeight: FontWeight.w800,
             fontSize: height * 0.55,
           ),
@@ -135,7 +136,7 @@ class BrandLogo extends StatelessWidget {
         Text(
           'VER',
           style: TextStyle(
-            color: Colors.white,
+            color: CardColors.white,
             fontWeight: FontWeight.w800,
             fontSize: height * 0.55,
           ),
@@ -149,14 +150,14 @@ class BrandLogo extends StatelessWidget {
       height: height,
       width: height * 1.4,
       decoration: BoxDecoration(
-        border:
-            Border.all(color: Colors.white.withValues(alpha: 0.4), width: 1.5),
+        border: Border.all(
+            color: CardColors.white.withValues(alpha: 0.4), width: 1.5),
         borderRadius: BorderRadius.circular(5),
       ),
       child: Icon(
-        Icons.credit_card,
+        CardIcons.creditCard,
         size: height * 0.65,
-        color: Colors.white.withValues(alpha: 0.8),
+        color: CardColors.white.withValues(alpha: 0.8),
       ),
     );
   }

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 /// An interactive vertical card stack widget inspired by Apple Wallet and Revolut.
 ///

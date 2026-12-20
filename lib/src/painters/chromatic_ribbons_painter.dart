@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+import '../internal/card_palette.dart';
 
 /// Renders flowing vertical chromatic neon silk ribbons with vibrant
 /// magenta, cyan, and purple waves, glossy highlight crests, and deep obsidian depth.
@@ -42,7 +43,7 @@ class ChromaticRibbonsPainter extends CustomPainter {
         colors: [
           magenta.withValues(alpha: 0.25),
           violet.withValues(alpha: 0.15),
-          Colors.transparent,
+          CardColors.transparent,
         ],
         stops: const [0.0, 0.5, 1.0],
       ).createShader(rect);
@@ -101,7 +102,7 @@ class ChromaticRibbonsPainter extends CustomPainter {
 
     // 6. Specular Silk Crest Highlights (Thin white/cyan razor glow lines along crests)
     final crestPaint = Paint()
-      ..color = Colors.white.withValues(alpha: 0.65)
+      ..color = CardColors.white.withValues(alpha: 0.65)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1.6
       ..maskFilter = const MaskFilter.blur(BlurStyle.solid, 1.2);

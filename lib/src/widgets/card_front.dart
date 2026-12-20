@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+import '../internal/card_palette.dart';
 import '../models/card_brand.dart';
 import '../models/card_theme.dart';
 import 'brand_logo.dart';
@@ -103,7 +104,7 @@ class CardFront extends StatelessWidget {
               chipWidget ?? EmvChip(chipColor: cardTheme.chipColor),
               const SizedBox(width: 8.0),
               Icon(
-                Icons.arrow_upward_rounded,
+                CardIcons.arrowUpwardRounded,
                 size: 16,
                 color: textColor.withValues(alpha: 0.35),
               ),
@@ -147,8 +148,8 @@ class CardFront extends StatelessWidget {
                     const SizedBox(width: 8.0),
                     Icon(
                       isPrivacyMode
-                          ? Icons.visibility_off_outlined
-                          : Icons.visibility_outlined,
+                          ? CardIcons.visibilityOffOutlined
+                          : CardIcons.visibilityOutlined,
                       size: 15.0,
                       color: textColor.withValues(alpha: 0.35),
                     ),
@@ -279,12 +280,12 @@ List<Shadow> _getTextShadows(CardTextFinish finish, Color baseTextColor) {
     case CardTextFinish.embossed:
       return [
         Shadow(
-          color: Colors.white.withValues(alpha: 0.55),
+          color: CardColors.white.withValues(alpha: 0.55),
           offset: const Offset(-1, -1),
           blurRadius: 1,
         ),
         Shadow(
-          color: Colors.black.withValues(alpha: 0.7),
+          color: CardColors.black.withValues(alpha: 0.7),
           offset: const Offset(1.2, 1.5),
           blurRadius: 2,
         ),
@@ -294,7 +295,7 @@ List<Shadow> _getTextShadows(CardTextFinish finish, Color baseTextColor) {
     case CardTextFinish.roseGoldFoil:
       return [
         Shadow(
-          color: Colors.black.withValues(alpha: 0.4),
+          color: CardColors.black.withValues(alpha: 0.4),
           offset: const Offset(0, 1.5),
           blurRadius: 2,
         ),
@@ -302,7 +303,7 @@ List<Shadow> _getTextShadows(CardTextFinish finish, Color baseTextColor) {
     case CardTextFinish.flat:
       return [
         Shadow(
-          color: Colors.black.withValues(alpha: 0.3),
+          color: CardColors.black.withValues(alpha: 0.3),
           offset: const Offset(0, 1),
           blurRadius: 2,
         ),

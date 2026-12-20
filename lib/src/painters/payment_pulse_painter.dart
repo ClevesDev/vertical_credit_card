@@ -1,5 +1,6 @@
 import 'dart:math' as math;
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+import '../internal/card_palette.dart';
 
 /// Renders an expanding, translucent contactless payment sonar pulse across the card.
 class PaymentPulsePainter extends CustomPainter {
@@ -49,7 +50,7 @@ class PaymentPulsePainter extends CustomPainter {
 
       // Core wave ring
       final corePaint = Paint()
-        ..color = Colors.white.withValues(alpha: opacity * 0.6)
+        ..color = CardColors.white.withValues(alpha: opacity * 0.6)
         ..style = PaintingStyle.stroke
         ..strokeWidth = 1.5;
 

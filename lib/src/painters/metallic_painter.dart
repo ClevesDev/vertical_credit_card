@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+import '../internal/card_palette.dart';
 import '../models/card_theme.dart';
 
 /// Renders a realistic brushed metallic gradient with specular light reflections.
@@ -94,7 +95,7 @@ class MetallicCardPainter extends CustomPainter {
 
     // Subtle brushed hair-lines texture
     final brushPaint = Paint()
-      ..color = Colors.white.withValues(alpha: 0.025)
+      ..color = CardColors.white.withValues(alpha: 0.025)
       ..strokeWidth = 0.5;
 
     for (double y = 0; y < size.height; y += 3) {

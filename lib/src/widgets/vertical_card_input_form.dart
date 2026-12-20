@@ -1,7 +1,56 @@
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
+import '../internal/card_palette.dart';
 import '../models/card_brand.dart';
 import 'brand_logo.dart';
+
+/// Visual styling options for the fields rendered inside [VerticalCardInputForm].
+class CardInputFieldDecoration {
+  /// Background fill color of each input field container.
+  final Color fillColor;
+
+  /// Corner radius of each input field container.
+  final BorderRadius borderRadius;
+
+  /// Border color when the input field is unfocused.
+  final Color borderColor;
+
+  /// Border color when the input field has focus.
+  final Color focusedBorderColor;
+
+  /// Border stroke width when the input field is unfocused.
+  final double borderWidth;
+
+  /// Border stroke width when the input field has focus.
+  final double focusedBorderWidth;
+
+  /// Inner padding around the field content.
+  final EdgeInsetsGeometry contentPadding;
+
+  /// Optional override for field label typography.
+  final TextStyle? labelStyle;
+
+  /// Optional override for placeholder hint typography.
+  final TextStyle? hintStyle;
+
+  /// Caret cursor color inside the editable text field.
+  final Color cursorColor;
+
+  /// Creates a [CardInputFieldDecoration] with fintech dark defaults.
+  const CardInputFieldDecoration({
+    this.fillColor = const Color(0xFF141722),
+    this.borderRadius = const BorderRadius.all(Radius.circular(12)),
+    this.borderColor = const Color(0x1AFFFFFF),
+    this.focusedBorderColor = CardColors.cyanAccent,
+    this.borderWidth = 1.0,
+    this.focusedBorderWidth = 1.5,
+    this.contentPadding =
+        const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+    this.labelStyle,
+    this.hintStyle,
+    this.cursorColor = CardColors.cyanAccent,
+  });
+}
 
 /// Interactive checkout input form designed specifically to synchronize with a [VerticalCard].
 ///
@@ -40,8 +89,8 @@ class VerticalCardInputForm extends StatefulWidget {
   /// Ideal for synchronizing with [VerticalCard.isFlipped].
   final ValueChanged<bool>? onCvvFocusChanged;
 
-  /// Custom decoration theme for the text fields.
-  final InputDecoration? inputDecoration;
+  /// Custom decoration styling for the text fields.
+  final CardInputFieldDecoration? fieldDecoration;
 
   /// Primary text style for input text.
   final TextStyle? textStyle;
@@ -65,7 +114,7 @@ class VerticalCardInputForm extends StatefulWidget {
     this.onCvvChanged,
     this.onBrandChanged,
     this.onCvvFocusChanged,
-    this.inputDecoration,
+    this.fieldDecoration,
     this.textStyle,
     this.labelStyle,
     this.fieldSpacing = 16.0,
@@ -81,6 +130,9 @@ class _VerticalCardInputFormState extends State<VerticalCardInputForm> {
   late final TextEditingController _expiryDateController;
   late final TextEditingController _cvvController;
 
+  final FocusNode _cardNumberFocusNode = FocusNode();
+  final FocusNode _cardHolderFocusNode = FocusNode();
+  final FocusNode _expiryFocusNode = FocusNode();
   final FocusNode _cvvFocusNode = FocusNode();
   CardBrand _detectedBrand = CardBrand.generic;
 
@@ -105,6 +157,9 @@ class _VerticalCardInputFormState extends State<VerticalCardInputForm> {
   @override
   void dispose() {
     _cvvFocusNode.removeListener(_handleCvvFocus);
+    _cardNumberFocusNode.dispose();
+    _cardHolderFocusNode.dispose();
+    _expiryFocusNode.dispose();
     _cvvFocusNode.dispose();
     if (widget.cardNumberController == null) _cardNumberController.dispose();
     if (widget.cardHolderController == null) _cardHolderController.dispose();
@@ -113,80 +168,57 @@ class _VerticalCardInputFormState extends State<VerticalCardInputForm> {
     super.dispose();
   }
 
-  InputDecoration _buildDecoration({
-    required String labelText,
-    required String hintText,
-    Widget? prefixIcon,
-    Widget? suffixIcon,
-  }) {
-    if (widget.inputDecoration != null) {
-      return widget.inputDecoration!.copyWith(
-        labelText: labelText,
-        hintText: hintText,
-        prefixIcon: prefixIcon,
-        suffixIcon: suffixIcon,
-      );
-    }
-
-    return InputDecoration(
-      labelText: labelText,
-      hintText: hintText,
-      prefixIcon: prefixIcon,
-      suffixIcon: suffixIcon,
-      labelStyle: widget.labelStyle ??
-          TextStyle(color: Colors.white.withValues(alpha: 0.6), fontSize: 13),
-      hintStyle:
-          TextStyle(color: Colors.white.withValues(alpha: 0.25), fontSize: 13),
-      filled: true,
-      fillColor: const Color(0xFF141722),
-      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-      border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12),
-        borderSide: BorderSide(color: Colors.white.withValues(alpha: 0.1)),
-      ),
-      enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12),
-        borderSide: BorderSide(color: Colors.white.withValues(alpha: 0.1)),
-      ),
-      focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12),
-        borderSide: const BorderSide(color: Colors.cyanAccent, width: 1.5),
-      ),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
+    final decoration =
+        widget.fieldDecoration ?? const CardInputFieldDecoration();
     final style = widget.textStyle ??
         const TextStyle(
-          color: Colors.white,
+          color: CardColors.white,
           fontSize: 14.5,
           fontWeight: FontWeight.w600,
+        );
+    final labelStyle = widget.labelStyle ??
+        decoration.labelStyle ??
+        TextStyle(
+          color: CardColors.white.withValues(alpha: 0.6),
+          fontSize: 11.5,
+          fontWeight: FontWeight.w500,
+        );
+    final hintStyle = decoration.hintStyle ??
+        TextStyle(
+          color: CardColors.white.withValues(alpha: 0.25),
+          fontSize: 13.5,
         );
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         // 1. Card Number Field
-        TextFormField(
+        _CardEditableField(
           controller: _cardNumberController,
+          focusNode: _cardNumberFocusNode,
           keyboardType: TextInputType.number,
           style: style,
+          labelText: 'Card Number',
+          hintText: '0000 0000 0000 0000',
+          labelStyle: labelStyle,
+          hintStyle: hintStyle,
+          decoration: decoration,
+          prefixIcon: const Icon(
+            CardIcons.creditCardRounded,
+            size: 20,
+            color: CardColors.cyanAccent,
+          ),
+          suffixIcon: Padding(
+            padding: const EdgeInsets.only(left: 8.0),
+            child: BrandLogo(brand: _detectedBrand, height: 22),
+          ),
           inputFormatters: [
             FilteringTextInputFormatter.digitsOnly,
             LengthLimitingTextInputFormatter(16),
             CardNumberInputFormatter(),
           ],
-          decoration: _buildDecoration(
-            labelText: 'Card Number',
-            hintText: '0000 0000 0000 0000',
-            prefixIcon: const Icon(Icons.credit_card_rounded,
-                size: 20, color: Colors.cyanAccent),
-            suffixIcon: Padding(
-              padding: const EdgeInsets.all(8.0),
-              child: BrandLogo(brand: _detectedBrand, height: 22),
-            ),
-          ),
           onChanged: (val) {
             final brand = CardBrand.detect(val);
             if (brand != _detectedBrand) {
@@ -200,20 +232,25 @@ class _VerticalCardInputFormState extends State<VerticalCardInputForm> {
         SizedBox(height: widget.fieldSpacing),
 
         // 2. Cardholder Name Field
-        TextFormField(
+        _CardEditableField(
           controller: _cardHolderController,
+          focusNode: _cardHolderFocusNode,
           keyboardType: TextInputType.name,
           textCapitalization: TextCapitalization.characters,
           style: style,
+          labelText: 'Cardholder Name',
+          hintText: 'ELENA ROJAS',
+          labelStyle: labelStyle,
+          hintStyle: hintStyle,
+          decoration: decoration,
+          prefixIcon: const Icon(
+            CardIcons.personOutlineRounded,
+            size: 20,
+            color: CardColors.white54,
+          ),
           inputFormatters: [
             LengthLimitingTextInputFormatter(26),
           ],
-          decoration: _buildDecoration(
-            labelText: 'Cardholder Name',
-            hintText: 'ELENA ROJAS',
-            prefixIcon: const Icon(Icons.person_outline_rounded,
-                size: 20, color: Colors.white54),
-          ),
           onChanged: (val) => widget.onCardHolderChanged?.call(val),
         ),
 
@@ -224,21 +261,26 @@ class _VerticalCardInputFormState extends State<VerticalCardInputForm> {
           children: [
             // Expiration Date
             Expanded(
-              child: TextFormField(
+              child: _CardEditableField(
                 controller: _expiryDateController,
+                focusNode: _expiryFocusNode,
                 keyboardType: TextInputType.number,
                 style: style,
+                labelText: 'Expires',
+                hintText: 'MM/YY',
+                labelStyle: labelStyle,
+                hintStyle: hintStyle,
+                decoration: decoration,
+                prefixIcon: const Icon(
+                  CardIcons.calendarTodayOutlined,
+                  size: 18,
+                  color: CardColors.white54,
+                ),
                 inputFormatters: [
                   FilteringTextInputFormatter.digitsOnly,
                   LengthLimitingTextInputFormatter(4),
                   CardExpiryInputFormatter(),
                 ],
-                decoration: _buildDecoration(
-                  labelText: 'Expires',
-                  hintText: 'MM/YY',
-                  prefixIcon: const Icon(Icons.calendar_today_outlined,
-                      size: 18, color: Colors.white54),
-                ),
                 onChanged: (val) => widget.onExpiryChanged?.call(val),
               ),
             ),
@@ -247,28 +289,183 @@ class _VerticalCardInputFormState extends State<VerticalCardInputForm> {
 
             // CVV / CVC
             Expanded(
-              child: TextFormField(
+              child: _CardEditableField(
                 controller: _cvvController,
                 focusNode: _cvvFocusNode,
                 keyboardType: TextInputType.number,
                 obscureText: true,
                 style: style,
+                labelText: 'CVV / CVC',
+                hintText: '•••',
+                labelStyle: labelStyle,
+                hintStyle: hintStyle,
+                decoration: decoration,
+                prefixIcon: const Icon(
+                  CardIcons.lockOutlineRounded,
+                  size: 18,
+                  color: CardColors.amberAccent,
+                ),
                 inputFormatters: [
                   FilteringTextInputFormatter.digitsOnly,
                   LengthLimitingTextInputFormatter(4),
                 ],
-                decoration: _buildDecoration(
-                  labelText: 'CVV / CVC',
-                  hintText: '•••',
-                  prefixIcon: const Icon(Icons.lock_outline_rounded,
-                      size: 18, color: Colors.amberAccent),
-                ),
                 onChanged: (val) => widget.onCvvChanged?.call(val),
               ),
             ),
           ],
         ),
       ],
+    );
+  }
+}
+
+class _CardEditableField extends StatefulWidget {
+  final TextEditingController controller;
+  final FocusNode focusNode;
+  final TextInputType keyboardType;
+  final TextCapitalization textCapitalization;
+  final bool obscureText;
+  final TextStyle style;
+  final String labelText;
+  final String hintText;
+  final TextStyle labelStyle;
+  final TextStyle hintStyle;
+  final CardInputFieldDecoration decoration;
+  final Widget? prefixIcon;
+  final Widget? suffixIcon;
+  final List<TextInputFormatter>? inputFormatters;
+  final ValueChanged<String>? onChanged;
+
+  const _CardEditableField({
+    required this.controller,
+    required this.focusNode,
+    required this.keyboardType,
+    required this.style,
+    required this.labelText,
+    required this.hintText,
+    required this.labelStyle,
+    required this.hintStyle,
+    required this.decoration,
+    this.textCapitalization = TextCapitalization.none,
+    this.obscureText = false,
+    this.prefixIcon,
+    this.suffixIcon,
+    this.inputFormatters,
+    this.onChanged,
+  });
+
+  @override
+  State<_CardEditableField> createState() => _CardEditableFieldState();
+}
+
+class _CardEditableFieldState extends State<_CardEditableField> {
+  @override
+  void initState() {
+    super.initState();
+    widget.focusNode.addListener(_onFieldStateChanged);
+    widget.controller.addListener(_onFieldStateChanged);
+  }
+
+  @override
+  void didUpdateWidget(covariant _CardEditableField oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.focusNode != widget.focusNode) {
+      oldWidget.focusNode.removeListener(_onFieldStateChanged);
+      widget.focusNode.addListener(_onFieldStateChanged);
+    }
+    if (oldWidget.controller != widget.controller) {
+      oldWidget.controller.removeListener(_onFieldStateChanged);
+      widget.controller.addListener(_onFieldStateChanged);
+    }
+  }
+
+  void _onFieldStateChanged() {
+    if (mounted) {
+      setState(() {});
+    }
+  }
+
+  @override
+  void dispose() {
+    widget.focusNode.removeListener(_onFieldStateChanged);
+    widget.controller.removeListener(_onFieldStateChanged);
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final isFocused = widget.focusNode.hasFocus;
+    final hasText = widget.controller.text.isNotEmpty;
+    final deco = widget.decoration;
+
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: () => widget.focusNode.requestFocus(),
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 160),
+        padding: deco.contentPadding,
+        decoration: BoxDecoration(
+          color: deco.fillColor,
+          borderRadius: deco.borderRadius,
+          border: Border.all(
+            color: isFocused ? deco.focusedBorderColor : deco.borderColor,
+            width: isFocused ? deco.focusedBorderWidth : deco.borderWidth,
+          ),
+        ),
+        child: Row(
+          children: [
+            if (widget.prefixIcon != null) ...[
+              widget.prefixIcon!,
+              const SizedBox(width: 10),
+            ],
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    widget.labelText,
+                    style: isFocused
+                        ? widget.labelStyle.copyWith(
+                            color: deco.focusedBorderColor,
+                          )
+                        : widget.labelStyle,
+                  ),
+                  const SizedBox(height: 3),
+                  Stack(
+                    alignment: Alignment.centerLeft,
+                    children: [
+                      if (!hasText)
+                        IgnorePointer(
+                          child: Text(
+                            widget.hintText,
+                            style: widget.hintStyle,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                      EditableText(
+                        controller: widget.controller,
+                        focusNode: widget.focusNode,
+                        style: widget.style,
+                        cursorColor: deco.cursorColor,
+                        backgroundCursorColor: const Color(0xFF4B5563),
+                        keyboardType: widget.keyboardType,
+                        textCapitalization: widget.textCapitalization,
+                        obscureText: widget.obscureText,
+                        inputFormatters: widget.inputFormatters,
+                        maxLines: 1,
+                        onChanged: widget.onChanged,
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+            if (widget.suffixIcon != null) widget.suffixIcon!,
+          ],
+        ),
+      ),
     );
   }
 }

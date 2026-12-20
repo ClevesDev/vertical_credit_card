@@ -1,5 +1,6 @@
 import 'dart:math' as math;
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+import '../internal/card_palette.dart';
 
 /// Contactless payment indicator icon drawn with native vector curves.
 class ContactlessIcon extends StatelessWidget {
@@ -9,7 +10,7 @@ class ContactlessIcon extends StatelessWidget {
   const ContactlessIcon({
     super.key,
     this.size = 20.0,
-    this.color = Colors.white,
+    this.color = CardColors.white,
   });
 
   @override

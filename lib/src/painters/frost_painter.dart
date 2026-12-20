@@ -1,5 +1,6 @@
 import 'dart:math' as math;
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+import '../internal/card_palette.dart';
 
 /// Renders a crystalline frost and ice crack texture for frozen cards.
 class FrostOverlayPainter extends CustomPainter {
@@ -29,7 +30,7 @@ class FrostOverlayPainter extends CustomPainter {
 
     // Subtle crystalline crack lines
     final iceCrackPaint = Paint()
-      ..color = Colors.white.withValues(alpha: 0.35 * animationValue)
+      ..color = CardColors.white.withValues(alpha: 0.35 * animationValue)
       ..strokeWidth = 1.2
       ..strokeCap = StrokeCap.round
       ..style = PaintingStyle.stroke;
@@ -56,7 +57,8 @@ class FrostOverlayPainter extends CustomPainter {
     canvas.drawPath(path2, iceCrackPaint);
 
     // Scattered micro frost sparkles
-    final sparklePaint = Paint()..color = Colors.white.withValues(alpha: 0.5);
+    final sparklePaint = Paint()
+      ..color = CardColors.white.withValues(alpha: 0.5);
     final random = math.Random(42); // Deterministic seed
     for (int i = 0; i < 24; i++) {
       final x = random.nextDouble() * w;
